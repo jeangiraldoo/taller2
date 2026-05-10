@@ -8,6 +8,7 @@ export const App = () => {
   const [description, setDescription] = useState("");
   const [categories, setCategories] = useState([]);
 
+  // Fetch categories from the backend
   const fetchCategories = () => {
     fetch("http://localhost:4000/categories/")
       .then((response) => response.json())
@@ -19,6 +20,7 @@ export const App = () => {
     fetchCategories();
   }, []);
 
+  // Handle form submission
   const handleSubmit = (event) => {
     event.preventDefault();
     fetch("http://localhost:4000/categories/", {
@@ -29,223 +31,291 @@ export const App = () => {
       .then((response) => response.json())
       .then((data) => {
         console.log("Category created:", data);
-        fetchCategories();
+        fetchCategories(); // Refresh list dynamically
         setName("");
         setDescription("");
       })
       .catch((error) => console.error("Error creating category:", error));
   };
 
-  
+  // Modern gradient color palette matching the reference image (Blue, Green, Orange)
   const colors = [
-    { bg: "rgba(99, 102, 241, 0.15)", accent: "#818cf8", text: "#a5b4fc" }, // Indigo
-    { bg: "rgba(34, 197, 94, 0.15)", accent: "#4ade80", text: "#86efac" }, // Green
-    { bg: "rgba(249, 115, 22, 0.15)", accent: "#fb923c", text: "#fdba74" }, // Orange
-    { bg: "rgba(236, 72, 153, 0.15)", accent: "#f472b6", text: "#f9a8d4" }, // Pink
-    { bg: "rgba(14, 165, 233, 0.15)", accent: "#38bdf8", text: "#7dd3fc" }, // Sky
+    {
+      grad: "linear-gradient(135deg, #93c5fd, #3b82f6)",
+      glow: "rgba(59, 130, 246, 0.4)",
+      text: "#1e3a8a",
+      idBg: "#e0e7ff",
+    }, // Blue
+    {
+      grad: "linear-gradient(135deg, #86efac, #22c55e)",
+      glow: "rgba(34, 197, 94, 0.4)",
+      text: "#14532d",
+      idBg: "#dcfce7",
+    }, // Green
+    {
+      grad: "linear-gradient(135deg, #fdba74, #f97316)",
+      glow: "rgba(249, 115, 22, 0.4)",
+      text: "#7c2d12",
+      idBg: "#ffedd5",
+    }, // Orange
+    {
+      grad: "linear-gradient(135deg, #f472b6, #ec4899)",
+      glow: "rgba(236, 72, 153, 0.4)",
+      text: "#831843",
+      idBg: "#fce7f3",
+    }, // Pink
   ];
 
   return (
-    <div className="App">
-      <img src={superstoreimg} alt="Super Store" className="imagen" />
+    <div
+      className="App"
+      style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+    >
+      {/* Wrapper to keep everything centered and uniform in width */}
+      <div style={{ width: "100%", maxWidth: "450px" }}>
+        <img
+          src={superstoreimg}
+          alt="Super Store"
+          className="imagen"
+          style={{ display: "block", margin: "0 auto 1.5rem" }}
+        />
 
-      {/* --- FORM SECTION --- */}
-      <Form onSubmit={handleSubmit}>
-        <Form.Group controlId="formName">
-          <Form.Label style={{ color: "#f8fafc" }}>Name</Form.Label>
-          <Form.Control
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
+        {/* --- FORM SECTION --- */}
+        <Form onSubmit={handleSubmit} style={{ marginBottom: "2.5rem" }}>
+          <Form.Group controlId="formName">
+            <Form.Label style={{ color: "#e2e8f0", fontWeight: 500 }}>
+              Name
+            </Form.Label>
+            <Form.Control
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              style={{
+                backgroundColor: "#27272a",
+                color: "#fff",
+                border: "1px solid #3f3f46",
+                borderRadius: "8px",
+              }}
+            />
+          </Form.Group>
+
+          <Form.Group controlId="formDescription">
+            <Form.Label style={{ color: "#e2e8f0", fontWeight: 500 }}>
+              Description
+            </Form.Label>
+            <Form.Control
+              type="text"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              required
+              style={{
+                backgroundColor: "#27272a",
+                color: "#fff",
+                border: "1px solid #3f3f46",
+                borderRadius: "8px",
+              }}
+            />
+          </Form.Group>
+
+          <Button
+            variant="primary"
+            type="submit"
             style={{
-              backgroundColor: "#333",
-              color: "#fff",
-              borderColor: "#555",
+              backgroundColor: "#af4c51",
+              border: "none",
+              borderRadius: "8px",
+              fontWeight: 600,
             }}
-          />
-        </Form.Group>
+          >
+            Send
+          </Button>
+        </Form>
 
-        <Form.Group controlId="formDescription">
-          <Form.Label style={{ color: "#f8fafc" }}>Description</Form.Label>
-          <Form.Control
-            type="text"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-            style={{
-              backgroundColor: "#333",
-              color: "#fff",
-              borderColor: "#555",
-            }}
-          />
-        </Form.Group>
-
-        <Button variant="primary" type="submit">
-          Send
-        </Button>
-      </Form>
-
-      {/* --- CATEGORIES DISPLAY SECTION --- */}
-      <div style={{ marginTop: "3rem", padding: "0 1rem", textAlign: "left" }}>
+        {/* --- CATEGORIES DISPLAY SECTION (Modern Single Container) --- */}
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: "1.5rem",
-            borderBottom: "1px solid #3f3f46",
-            paddingBottom: "0.8rem",
+            background: "#1e1e20", // Deep dark background
+            borderRadius: "16px",
+            border: "1px solid #2e2e32",
+            padding: "1.5rem",
+            boxShadow:
+              "0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3)",
           }}
         >
-          <h3
-            style={{
-              margin: 0,
-              fontSize: "1.3rem",
-              fontWeight: 600,
-              color: "#f8fafc",
-            }}
-          >
-            Registered Categories
-          </h3>
-          <span
-            style={{
-              background: "#af4c51",
-              color: "#fff",
-              borderRadius: "999px",
-              padding: "3px 12px",
-              fontSize: "0.85rem",
-              fontWeight: 600,
-              letterSpacing: "0.5px",
-            }}
-          >
-            {categories.length} Total
-          </span>
-        </div>
-
-        {categories.length === 0 ? (
+          {/* Header */}
           <div
             style={{
-              textAlign: "center",
-              padding: "2.5rem",
-              background: "#2a2a2a",
-              borderRadius: "12px",
-              border: "1.5px dashed #4b5563",
-              color: "#94a3b8",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: "1.2rem",
             }}
           >
-            No categories registered yet.
+            <h3
+              style={{
+                margin: 0,
+                fontSize: "1.2rem",
+                fontWeight: 500,
+                color: "#f8fafc",
+              }}
+            >
+              Registered Categories
+            </h3>
+            <span
+              style={{
+                background: "#af4c51",
+                color: "#fff",
+                borderRadius: "999px",
+                padding: "4px 12px",
+                fontSize: "0.8rem",
+                fontWeight: 600,
+              }}
+            >
+              {categories.length} Total
+            </span>
           </div>
-        ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-              gap: "1.2rem",
-            }}
-          >
-            {categories.map((cat, index) => {
-              const color = colors[index % colors.length];
-              return (
-                <div
-                  key={cat.id}
-                  style={{
-                    background: "#2c2c2c",
-                    borderRadius: "14px",
-                    border: "1px solid #3f3f46",
-                    padding: "1.2rem",
-                    boxShadow: "0 4px 6px rgba(0,0,0,0.3)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.8rem",
-                    transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                    cursor: "default",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-4px)";
-                    e.currentTarget.style.boxShadow =
-                      "0 8px 12px rgba(0,0,0,0.4)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "none";
-                    e.currentTarget.style.boxShadow =
-                      "0 4px 6px rgba(0,0,0,0.3)";
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "1rem",
-                    }}
-                  >
+
+          {/* List Content */}
+          {categories.length === 0 ? (
+            <div
+              style={{
+                textAlign: "center",
+                padding: "2rem 0",
+                color: "#71717a",
+                fontSize: "0.95rem",
+              }}
+            >
+              No categories registered yet.
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {categories.map((cat, index) => {
+                const color = colors[index % colors.length];
+
+                return (
+                  <div key={cat.id}>
+                    {/* List Item Row */}
                     <div
                       style={{
-                        width: "42px",
-                        height: "42px",
-                        borderRadius: "10px",
-                        background: color.bg,
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "1.2rem",
-                        fontWeight: 700,
-                        color: color.accent,
-                        border: `1px solid ${color.accent}40`,
+                        padding: "0.8rem",
+                        transition: "all 0.25s ease", // Smooth transition for hover
+                        cursor: "default",
+                        borderRadius: "12px",
+                      }}
+                      // Hover Lift Effect applied directly
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform =
+                          "translateY(-3px) scale(1.01)";
+                        e.currentTarget.style.backgroundColor =
+                          "rgba(255, 255, 255, 0.05)";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "none";
+                        e.currentTarget.style.backgroundColor = "transparent";
                       }}
                     >
-                      {cat.name.charAt(0).toUpperCase()}
+                      {/* Avatar with Gradient and Glow */}
+                      <div
+                        style={{
+                          background: color.grad,
+                          boxShadow: `0 0 15px ${color.glow}, inset 0 2px 4px rgba(255,255,255,0.3)`,
+                          width: "48px",
+                          height: "48px",
+                          borderRadius: "12px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "1.4rem",
+                          fontWeight: 700,
+                          color: "#fff",
+                          textShadow: "0 2px 4px rgba(0,0,0,0.3)",
+                        }}
+                      >
+                        {cat.name.charAt(0).toUpperCase()}
+                      </div>
+
+                      {/* Text Information */}
+                      <div
+                        style={{
+                          flex: 1,
+                          marginLeft: "1.2rem",
+                          textAlign: "left",
+                        }}
+                      >
+                        <p
+                          style={{
+                            margin: 0,
+                            fontWeight: 600,
+                            fontSize: "1.05rem",
+                            color: "#f8fafc",
+                          }}
+                        >
+                          {cat.name}
+                        </p>
+                        <p
+                          style={{
+                            margin: "2px 0 0",
+                            fontSize: "0.85rem",
+                            color: "#a1a1aa",
+                          }}
+                        >
+                          {cat.description}
+                        </p>
+                      </div>
+
+                      {/* ID Badge matching the second image */}
+                      <div style={{ marginLeft: "1rem" }}>
+                        <span
+                          style={{
+                            background: color.idBg,
+                            color: color.text,
+                            borderRadius: "20px",
+                            padding: "4px 10px",
+                            fontSize: "0.75rem",
+                            fontWeight: 700,
+                          }}
+                        >
+                          ID #{cat.id}
+                        </span>
+                      </div>
                     </div>
-                    <p
-                      style={{
-                        margin: 0,
-                        fontWeight: 600,
-                        fontSize: "1.05rem",
-                        color: "#f8fafc",
-                        wordBreak: "break-word",
-                      }}
-                    >
-                      {cat.name}
-                    </p>
-                  </div>
 
-                  <p
-                    style={{
-                      margin: "0",
-                      fontSize: "0.9rem",
-                      color: "#a1a1aa",
-                      lineHeight: 1.5,
-                      flexGrow: 1,
-                    }}
-                  >
-                    {cat.description}
-                  </p>
-
-                  <div
-                    style={{
-                      marginTop: "0.5rem",
-                      paddingTop: "0.8rem",
-                      borderTop: "1px solid #3f3f46",
-                    }}
-                  >
-                    <span
-                      style={{
-                        background: color.bg,
-                        color: color.text,
-                        borderRadius: "6px",
-                        padding: "3px 8px",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                      }}
-                    >
-                      ID #{cat.id}
-                    </span>
+                    {/* Dashed Separator with accent (only render if it's NOT the last item) */}
+                    {index < categories.length - 1 && (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          margin: "0.4rem 0",
+                          opacity: 0.3,
+                        }}
+                      >
+                        <div
+                          style={{ flex: 1, borderTop: "1px dashed #a1a1aa" }}
+                        ></div>
+                        <span
+                          style={{
+                            color: "#ef4444",
+                            fontSize: "10px",
+                            margin: "0 8px",
+                          }}
+                        >
+                          ✦
+                        </span>
+                        <div
+                          style={{ flex: 1, borderTop: "1px dashed #a1a1aa" }}
+                        ></div>
+                      </div>
+                    )}
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
