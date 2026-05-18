@@ -1,6 +1,5 @@
 
 services:
-
   mystore_frontend:
     build:
       context: ./mystore_frontend
@@ -24,12 +23,12 @@ services:
       DB_USER: ${MYSQL_USER}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       DB_NAME: ${MYSQL_DATABASE}
-      URL : ${URL}
+      URL: ${URL}
     ports:
-      - "4000:4000" 
+      - "4000:4000"
 
   bigstoredb:
-    image: mysql:5.7
+    image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -39,7 +38,11 @@ services:
       - "3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
-
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s  
+      retries: 5     
+      start_period: 10s 
 
   adminer:
     image: adminer:4.8.1
